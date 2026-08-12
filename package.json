@@ -1,6 +1,6 @@
 {
   "name": "github-code-search-date-viewer",
-  "description": "Show the date of the code search results in GitHub",
+  "description": "Show and sort file dates in GitHub code search results",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -14,14 +14,7 @@
     "compile": "tsc --noEmit",
     "postinstall": "wxt prepare"
   },
-  "dependencies": {
-    "react": "^19.2.3",
-    "react-dom": "^19.2.3"
-  },
   "devDependencies": {
-    "@types/react": "^19.2.7",
-    "@types/react-dom": "^19.2.3",
-    "@wxt-dev/module-react": "^1.1.5",
     "typescript": "^5.9.3",
     "wxt": "^0.20.6"
   }

@@ -1,3 +1,8 @@
-# WXT + React
+# GitHub Code Search Date Viewer
 
-This template should help get you started developing with React in WXT.
+Shows each file's latest commit date in GitHub code search results and adds newest-first sorting.
+
+```sh
+bun install
+bun run build
+```
