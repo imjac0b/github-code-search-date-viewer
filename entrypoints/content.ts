@@ -9,13 +9,18 @@ const MAX_CONCURRENT_REQUESTS = 4;
 
 type CommitHistoryPayload = {
   payload?: {
-    commitGroups?: Array<{
-      commits?: Array<{
-        authoredDate?: unknown;
-        committedDate?: unknown;
-      }>;
-    }>;
+    commitGroups?: CommitGroup[];
+    commitsRefRoute?: {
+      commitGroups?: CommitGroup[];
+    };
   };
+};
+
+type CommitGroup = {
+  commits?: Array<{
+    authoredDate?: unknown;
+    committedDate?: unknown;
+  }>;
 };
 
 export default defineContentScript({
@@ -89,8 +94,11 @@ export default defineContentScript({
 
       try {
         const historyPayload = JSON.parse(embeddedData) as CommitHistoryPayload;
+        const commitGroups =
+          historyPayload.payload?.commitsRefRoute?.commitGroups ??
+          historyPayload.payload?.commitGroups;
         const latestCommit =
-          historyPayload.payload?.commitGroups?.[0]?.commits?.[0];
+          commitGroups?.[0]?.commits?.[0];
         const datetime =
           latestCommit?.committedDate ?? latestCommit?.authoredDate;
         return typeof datetime === "string" ? datetime : null;
@@ -323,7 +331,8 @@ export default defineContentScript({
       item.style.color = "var(--fgColor-muted)";
       item.textContent = "Loading date...";
 
-      list.append(separator, item);
+      if (existingItem || existingSeparator) list.append(separator);
+      list.append(item);
       return item;
     };
 
